@@ -1,0 +1,26 @@
+name: digital_em_jor
+description: Дижитал Эмийн Жор - MNS 5376:2016
+publish_to: "none"
+
+environment:
+  sdk: "^3.9.0" # Added lower-bound SDK constraint
+
+dependencies:
+  flutter:
+    sdk: flutter
+  pdf: ^3.11.3
+  printing: ^5.14.2
+  flutter_typeahead: 5.2.0
+  flutter_keyboard_visibility: ^6.0.0
+  pointer_interceptor: ^0.10.1+2
+  meta: 1.16.0 # Pinned to match Flutter SDK
+  characters: 1.4.0 # Pinned to match Flutter SDK
+  material_color_utilities: 0.11.1 # Pinned to match Flutter SDK
+  google_fonts: ^6.3.2 # Required for main.dart
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/fonts/NotoSansCyrillic-Regular.ttf
+    - assets/fonts/NotoSans-Regular.ttf
+    - assets/med_icon.png
