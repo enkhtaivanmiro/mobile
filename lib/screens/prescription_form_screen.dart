@@ -14,16 +14,30 @@ class _PrescriptionFormScreenState extends State<PrescriptionFormScreen> {
   final _formKey = GlobalKey<FormState>();
   final Prescription presc = Prescription();
 
-  // --- SUGGESTIONS ---
+  // --- ENHANCED SUGGESTIONS ---
   final List<String> _pillSuggestions = [
     'Paracetamol 500mg',
+    'Paracetamol 1000mg',
+    'Amoxicillin 250mg',
     'Amoxicillin 500mg',
     'Ibuprofen 200mg',
+    'Ibuprofen 400mg',
     'Metformin 500mg',
+    'Metformin 850mg',
     'Aspirin 100mg',
+    'Aspirin 300mg',
     'Omeprazole 20mg',
+    'Omeprazole 40mg',
     'Cefalexin 250mg',
+    'Cefalexin 500mg',
     'Loratadine 10mg',
+    'Azithromycin 500mg',
+    'Ciprofloxacin 500mg',
+    'Doxycycline 100mg',
+    'Prednisone 5mg',
+    'Vitamin D3 1000IU',
+    'Vitamin C 500mg',
+    'Zinc 25mg',
   ];
 
   final List<String> _diagnosisSuggestions = [
@@ -33,13 +47,62 @@ class _PrescriptionFormScreenState extends State<PrescriptionFormScreen> {
     'Даралт ихсэлт',
     'Томуу, томуу төст өвчин',
     'Ханиад, хоолойн өвдөлт',
+    'Шээсний замын халдвар',
+    'Чихрийн шижин',
+    'Мигрень',
+    'Үе мөчний үрэвсэл',
+  ];
+
+  final List<String> _doseSuggestions = [
+    '1 шахмал',
+    '2 шахмал',
+    '1/2 шахмал',
+    '1 багц',
+    '5ml',
+    '10ml',
+    '1 капсул',
+    '2 капсул',
+  ];
+
+  final List<String> _formSuggestions = [
+    'шахмал',
+    'капсул',
+    'сироп',
+    'багц',
+    'тариа',
+    'мазь',
+    'дусал',
+    'спрей',
   ];
 
   final List<String> _usageSuggestions = [
     'Өдөрт 3 удаа хоолны дараа',
     'Өдөрт 2 удаа хоолны өмнө',
+    'Өдөрт 2 удаа хоолны дараа',
+    'Өдөрт 1 удаа өглөө',
+    'Өдөрт 1 удаа орой',
     'Орой унтахын өмнө',
+    '6 цаг тутамд',
+    '8 цаг тутамд',
+    '12 цаг тутамд',
+    'Өвдөх үед',
     'Хэрэглэх зааврын дагуу',
+  ];
+
+  final List<String> _durationSuggestions = [
+    '3 хоног',
+    '5 хоног',
+    '7 хоног',
+    '10 хоног',
+    '14 хоног',
+    '1 сар',
+    'Эмч зааж дуустал',
+  ];
+
+  final List<String> _sourceSuggestions = [
+    'Эмнэлгийн эмийн сан',
+    'Гадны эмийн сан',
+    'Үндсэн эмийн санд худалдаатай',
   ];
 
   @override
@@ -207,20 +270,52 @@ class _PrescriptionFormScreenState extends State<PrescriptionFormScreen> {
                                 Row(
                                   children: [
                                     Expanded(
-                                      child: TextFormField(
-                                        decoration:
-                                            const InputDecoration(labelText: 'Тун (ж.нь: 1 шахмал)'),
-                                        validator: (v) => v!.isEmpty ? 'Тун оруулна уу' : null,
-                                        onSaved: (v) => rx.dose = v ?? '',
+                                      child: Autocomplete<String>(
+                                        optionsBuilder: (TextEditingValue textEditingValue) {
+                                          if (textEditingValue.text == '') return const Iterable<String>.empty();
+                                          return _doseSuggestions.where((String option) {
+                                            return option.toLowerCase().contains(textEditingValue.text.toLowerCase());
+                                          });
+                                        },
+                                        fieldViewBuilder: (context, controller, focusNode, onFieldSubmitted) {
+                                          return TextFormField(
+                                            controller: controller,
+                                            focusNode: focusNode,
+                                            decoration: const InputDecoration(
+                                                labelText: 'Тун',
+                                                hintText: 'ж.нь: 1 шахмал'),
+                                            validator: (v) => v!.isEmpty ? 'Тун оруулна уу' : null,
+                                            onSaved: (v) => rx.dose = v ?? '',
+                                          );
+                                        },
+                                        onSelected: (String selection) {
+                                          rx.dose = selection;
+                                        },
                                       ),
                                     ),
                                     const SizedBox(width: 8),
                                     Expanded(
-                                      child: TextFormField(
-                                        decoration:
-                                            const InputDecoration(labelText: 'Хэлбэр (ж.нь: шахмал)'),
-                                        validator: (v) => v!.isEmpty ? 'Хэлбэр оруулна уу' : null,
-                                        onSaved: (v) => rx.form = v ?? '',
+                                      child: Autocomplete<String>(
+                                        optionsBuilder: (TextEditingValue textEditingValue) {
+                                          if (textEditingValue.text == '') return const Iterable<String>.empty();
+                                          return _formSuggestions.where((String option) {
+                                            return option.toLowerCase().contains(textEditingValue.text.toLowerCase());
+                                          });
+                                        },
+                                        fieldViewBuilder: (context, controller, focusNode, onFieldSubmitted) {
+                                          return TextFormField(
+                                            controller: controller,
+                                            focusNode: focusNode,
+                                            decoration: const InputDecoration(
+                                                labelText: 'Хэлбэр',
+                                                hintText: 'ж.нь: шахмал'),
+                                            validator: (v) => v!.isEmpty ? 'Хэлбэр оруулна уу' : null,
+                                            onSaved: (v) => rx.form = v ?? '',
+                                          );
+                                        },
+                                        onSelected: (String selection) {
+                                          rx.form = selection;
+                                        },
                                       ),
                                     ),
                                   ],
@@ -253,19 +348,51 @@ class _PrescriptionFormScreenState extends State<PrescriptionFormScreen> {
                                     ),
                                     const SizedBox(width: 8),
                                     Expanded(
-                                      child: TextFormField(
-                                        decoration: const InputDecoration(labelText: 'Хугацаа (ж.нь: 7 хоног)'),
-                                        validator: (v) => v!.isEmpty ? 'Хугацаа оруулна уу' : null,
-                                        onSaved: (v) => rx.duration = v ?? '',
+                                      child: Autocomplete<String>(
+                                        optionsBuilder: (TextEditingValue textEditingValue) {
+                                          if (textEditingValue.text == '') return const Iterable<String>.empty();
+                                          return _durationSuggestions.where((String option) {
+                                            return option.toLowerCase().contains(textEditingValue.text.toLowerCase());
+                                          });
+                                        },
+                                        fieldViewBuilder: (context, controller, focusNode, onFieldSubmitted) {
+                                          return TextFormField(
+                                            controller: controller,
+                                            focusNode: focusNode,
+                                            decoration: const InputDecoration(
+                                                labelText: 'Хугацаа',
+                                                hintText: 'ж.нь: 7 хоног'),
+                                            validator: (v) => v!.isEmpty ? 'Хугацаа оруулна уу' : null,
+                                            onSaved: (v) => rx.duration = v ?? '',
+                                          );
+                                        },
+                                        onSelected: (String selection) {
+                                          rx.duration = selection;
+                                        },
                                       ),
                                     ),
                                   ],
                                 ),
                                 const SizedBox(height: 8),
-                                TextFormField(
-                                  decoration: const InputDecoration(labelText: 'Олгосон газар'),
-                                  validator: (v) => v!.isEmpty ? 'Олгосон газар оруулна уу' : null,
-                                  onSaved: (v) => rx.source = v ?? '',
+                                Autocomplete<String>(
+                                  optionsBuilder: (TextEditingValue textEditingValue) {
+                                    if (textEditingValue.text == '') return const Iterable<String>.empty();
+                                    return _sourceSuggestions.where((String option) {
+                                      return option.toLowerCase().contains(textEditingValue.text.toLowerCase());
+                                    });
+                                  },
+                                  fieldViewBuilder: (context, controller, focusNode, onFieldSubmitted) {
+                                    return TextFormField(
+                                      controller: controller,
+                                      focusNode: focusNode,
+                                      decoration: const InputDecoration(labelText: 'Олгосон газар'),
+                                      validator: (v) => v!.isEmpty ? 'Олгосон газар оруулна уу' : null,
+                                      onSaved: (v) => rx.source = v ?? '',
+                                    );
+                                  },
+                                  onSelected: (String selection) {
+                                    rx.source = selection;
+                                  },
                                 ),
                               ],
                             ),
